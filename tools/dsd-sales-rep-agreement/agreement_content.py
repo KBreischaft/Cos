@@ -253,26 +253,31 @@ BLOCKS = [
      "directly or indirectly, (a) act as a sales representative, business development representative, or referral "
      "source for, or (b) own, operate, be employed by, consult for, or otherwise provide services in any other role "
      "to, any business engaged primarily in home staging that serves properties located in the Restricted Area."),
-    ("cl", "8.2", "Restricted Area.", "“Restricted Area” means Pima County, Arizona, and also Maricopa County, "
-     "Arizona, if the Company staged at least one property in Maricopa County during the twelve (12) months before "
-     "this Agreement ended."),
+    ("cl", "8.2", "Restricted Area.", "This restriction always applies in Pima County, Arizona (the Tucson "
+     "metropolitan area). It also applies in Maricopa County, Arizona (the Phoenix metropolitan area), but only if "
+     "the Company staged at least one property in Maricopa County during the twelve (12) months before this "
+     "Agreement ended. If the Company did not, the restriction is limited to Pima County. On Representative’s "
+     "written request, the Company will confirm in writing within five (5) business days which counties apply."),
     ("cl", "8.3", "Separate Restrictions.", "Clauses (a) and (b) of Section 8.1, and each county in Section 8.2, "
      "are separate restrictions. If a court finds any of them unenforceable, it may strike that restriction and "
      "enforce the rest."),
 
     # 9 (Non-Solicitation, base section 4)
     ("h3", "9. Non-Solicitation"),
-    ("cl", "9.1", "Clients.", "Representative shall not, for a period of two (2) years following termination, directly "
-     "or indirectly solicit, divert, or attempt to solicit business from any client, past client, or prospective "
-     "client of the Company with whom Representative had contact or access to information during their engagement."),
-    ("cl", "9.2", "Personnel.", "Representative shall not, for the same two-year period, directly or indirectly "
-     "solicit, recruit, induce, hire, or engage (whether as an employee, contractor, consultant, partner, or in any "
-     "other professional capacity) any current or former employee, contractor, or consultant of the Company. This "
-     "restriction applies only to professional or business engagements and shall not prohibit Representative from "
-     "maintaining or developing personal, non-business social relationships with such individuals."),
-    ("cl", "9.3", "Vendors/Partners.", "Representative shall not, for the same two-year period, solicit, interfere "
-     "with, or attempt to divert any vendor, supplier, builder, realtor, or referral partner of the Company, "
-     "including engaging them in any capacity that competes with the Company."),
+    ("cl", "9.1", "Clients and Agents.", "For twelve (12) months after this Agreement ends, Representative will "
+     "not, on behalf of any home staging business other than the Company, solicit home staging business from "
+     "(a) any Registered Account, or any client or real estate agent with whom Representative communicated about "
+     "Company business; or (b) any other client or real estate agent the Company did business with during the "
+     "twelve (12) months before this Agreement ended. The Company will give Representative a list of the clients "
+     "and agents covered by (b) on request."),
+    ("cl", "9.2", "Staff.", "For twelve (12) months after this Agreement ends, Representative will not solicit or "
+     "recruit any person who is, or was during the prior six (6) months, an employee or contractor of the Company "
+     "to leave the Company or to provide home staging services to a competitor. General advertisements not "
+     "directed at Company personnel are not solicitation."),
+    ("cl", "9.3", "Vendors.", "For twelve (12) months after this Agreement ends, Representative will not induce any "
+     "vendor or supplier of the Company to stop or reduce doing business with the Company."),
+    ("cl", "9.4", "Separate Restrictions.", "Sections 9.1(a), 9.1(b), 9.2, and 9.3 are separate restrictions. If a "
+     "court finds any of them unenforceable, it may strike that restriction and enforce the rest."),
 
     # 10 (Ownership, base section 5, plus client data)
     ("h3", "10. Ownership of Work Product and Social Media Content"),
