@@ -249,14 +249,16 @@ BLOCKS = [
 
     # 8 (Non-Compete, base section 3)
     ("h3", "8. Non-Compete"),
-    ("cl", "8.1", "Restriction.", "Representative agrees that for a period of eighteen (18) months following "
-     "termination of their engagement with the Company, they shall not, directly or indirectly, own, operate, be "
-     "employed by, consult for, or otherwise provide services to any business engaged primarily in home staging or "
-     "interior design services within a 150-mile radius of the Company’s Tucson office. If the Company does not "
-     "commence, or ceases, operations in the Phoenix metropolitan area during such period, this restriction shall "
-     "automatically be limited to the Tucson metropolitan area and its surrounding market."),
-    ("cl", "8.2", "Reasonableness.", "Representative acknowledges that this restriction is reasonable in scope and "
-     "duration and necessary to protect the Company’s legitimate business interests."),
+    ("cl", "8.1", "Restriction.", "For twelve (12) months after this Agreement ends, Representative will not, "
+     "directly or indirectly, (a) act as a sales representative, business development representative, or referral "
+     "source for, or (b) own, operate, be employed by, consult for, or otherwise provide services in any other role "
+     "to, any business engaged primarily in home staging that serves properties located in the Restricted Area."),
+    ("cl", "8.2", "Restricted Area.", "“Restricted Area” means Pima County, Arizona, and also Maricopa County, "
+     "Arizona, if the Company staged at least one property in Maricopa County during the twelve (12) months before "
+     "this Agreement ended."),
+    ("cl", "8.3", "Separate Restrictions.", "Clauses (a) and (b) of Section 8.1, and each county in Section 8.2, "
+     "are separate restrictions. If a court finds any of them unenforceable, it may strike that restriction and "
+     "enforce the rest."),
 
     # 9 (Non-Solicitation, base section 4)
     ("h3", "9. Non-Solicitation"),
