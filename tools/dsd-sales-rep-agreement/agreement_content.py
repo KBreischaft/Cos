@@ -279,6 +279,11 @@ BLOCKS = [
     ("cl", "9.4", "Separate Restrictions.", "Sections 9.1(a), 9.1(b), 9.2, and 9.3 are separate restrictions. If a "
      "court finds any of them unenforceable, it may strike that restriction and enforce the rest."),
 
+    ("initials", "Representative acknowledges that the restrictions in Sections 7 through 9 are fair and "
+     "reasonable in time, area, and scope; that they are supported by the compensation, leads, relationships, and "
+     "Confidential Information Representative receives under this Agreement; and that Representative has had the "
+     "opportunity to review them with an advisor of Representative’s choice before signing."),
+
     # 10 (Ownership, base section 5, plus client data)
     ("h3", "10. Ownership of Work Product and Social Media Content"),
     ("cl", "10.1", "Company Ownership.", "All staging designs, concepts, photographs, layouts, or other work product "
