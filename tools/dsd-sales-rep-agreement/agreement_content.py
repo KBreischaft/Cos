@@ -156,7 +156,11 @@ BLOCKS = [
     ("cl", "3.8", "When Compensation Is Earned and Paid.", "A commission is earned when the Company receives payment "
      "in full of the Initial Staging Fee. Consultation and Agent Presentation Fees are earned when the requirements "
      "above are met. The Company pays all earned compensation by electronic transfer by the fifteenth (15th) day of "
-     "the month after it is earned, with a statement listing each item."),
+     "the month after it is earned, with a statement listing each item. If a client pays only part of the Initial "
+     "Staging Fee and the Company writes off, waives, or settles the balance, the commission is earned on the "
+     "amount actually received and paid on the next regular payment date. The Company will not delay, "
+     "restructure, rebill, or re-document a staging agreement, or end this Agreement, for the purpose of avoiding "
+     "or reducing a commission."),
     ("cl", "3.9", "Refunds.", "If the Company refunds all or part of an Initial Staging Fee, the commission on the "
      "refunded amount is reversed. The Company may deduct a reversed commission from Representative’s next "
      "payments, and will show each deduction on the statement. Consultation and Agent Presentation Fees are not "
@@ -294,12 +298,14 @@ BLOCKS = [
     ("cl", "11.2", "Termination.", "Either Party may end this Agreement for any reason with fourteen (14) days’ "
      "written notice. The Company may end it immediately by written notice for dishonesty, a breach of Sections 6 "
      "through 10, or conduct that harms the Company’s reputation."),
-    ("cl", "11.3", "Compensation After Termination.", "Representative will be paid all compensation earned through the "
-     "termination date within thirty (30) days after termination. Representative also earns commission on any "
-     "Qualifying Staging Agreement signed within sixty (60) days after termination with a Registered Account for "
-     "which Representative completed a consultation before termination; each such commission is paid within "
-     "fourteen (14) days after the Company receives payment in full. No other compensation is earned after "
-     "termination."),
+    ("cl", "11.3", "Compensation After Termination.", "(a) The Company will pay all compensation earned through "
+     "the termination date within thirty (30) days after termination. (b) For any Qualifying Staging Agreement "
+     "signed before the termination date, the commission is earned when the Company receives payment in full, even "
+     "if that happens after termination, and is paid within fourteen (14) days after the Company receives it. "
+     "(c) Representative also earns commission on any Qualifying Staging Agreement signed within thirty (30) days "
+     "after termination with a Registered Account for which Representative completed a consultation before "
+     "termination, paid within fourteen (14) days after the Company receives payment in full. (d) Except as stated "
+     "in (a) through (c), no compensation is earned after termination."),
     ("cl", "11.4", "Return of Property and Information.", "Within ten (10) calendar days after this Agreement ends, "
      "whichever Party ends it and for whatever reason, Representative will:"),
     ("ul", [
