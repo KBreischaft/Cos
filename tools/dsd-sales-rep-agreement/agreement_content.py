@@ -1,0 +1,358 @@
+# -*- coding: utf-8 -*-
+"""
+Wording for the Desert Sky Design Independent Sales Representative Agreement.
+
+Edit the wording here; build.py renders it in the Desert Sky Design contract look.
+Sections 8 to 11 and 13 come from the Company's Non-Compete, Non-Disclosure, and
+Non-Solicitation Agreement (latest version supplied by Kyle, 2026-12-16), unchanged
+except for "Recipient" -> "Representative" and section numbers.
+
+Block types:
+  ("h3", "Heading")                       section heading
+  ("cl", "2.1", "Title.", "Text")         numbered clause, bold title (title may be "")
+  ("p", "Text")                           plain paragraph (indented with clauses)
+  ("ul", ["item", ...])                   bullet list (kept with the clause above it)
+  ("table", ["col", ...], [[...], ...])   table
+  ("initials", "Text")                    acknowledgment with a Representative initials line
+  ("exhibit", "EXHIBIT A", "Title")       starts an exhibit on a new page
+  ("sig",)                                signature block
+  ("receipt",)                            signed-copy receipt block (A.R.S. 44-1798.01(B))
+**bold** is allowed inside text.
+"""
+
+REP_NAME = "Michelle Burrola"
+TITLE = "Independent Sales Representative Agreement"
+
+# Commission ladder: (low, high or None, rate, label). The rate for the tier the
+# Initial Staging Fee falls in applies to the WHOLE fee (Section 3.3).
+TIERS = [
+    (0, 4999.99, 0.05, "Under $5,000 (approved exceptions only, Section 3.4)"),
+    (5000, 7499.99, 0.07, "$5,000 to $7,499"),
+    (7500, 9999.99, 0.09, "$7,500 to $9,999"),
+    (10000, 14999.99, 0.11, "$10,000 to $14,999"),
+    (15000, None, 0.13, "$15,000 and above"),
+]
+CONSULT_FEE = 165
+PRESENTATION_FEE = 100
+LONG_EVENT_FEE = 150
+EXAMPLE_FEES = [5000, 6500, 7500, 9999, 10000, 12500, 15000, 20000]
+
+
+def rate_for(fee):
+    for lo, hi, r, _ in TIERS:
+        if fee >= lo and (hi is None or fee <= hi):
+            return r
+    raise ValueError(fee)
+
+
+def money(n):
+    return f"${n:,.0f}"
+
+
+def tier_rows():
+    return [[label, f"{int(round(r * 100))}%"] for _, _, r, label in TIERS]
+
+
+def example_rows():
+    rows = []
+    for f in EXAMPLE_FEES:
+        r = rate_for(f)
+        c = round(f * r)
+        rows.append([money(f), f"{int(round(r * 100))}%", money(c), money(c + CONSULT_FEE)])
+    return rows
+
+
+BLOCKS = [
+    ("p", "This Independent Sales Representative Agreement (“Agreement”) is entered into as of the "
+          "date signed below (the “Effective Date”), by and between DESERT SKY DESIGN AZ, LLC, an Arizona "
+          "limited liability company with its principal office at 7061 North Camino Martin Suite 150, Tucson, "
+          "Arizona 85741 (“Company”), and the undersigned individual (“Representative”)."),
+    ("p", "The Company and Representative are collectively referred to as the “Parties.”"),
+
+    # 1
+    ("h3", "1. Purpose"),
+    ("p", "The Company has developed substantial goodwill, client relationships, vendor networks, confidential "
+          "business methods, and proprietary information relating to luxury home staging and interior design "
+          "services. The Company engages Representative to develop new staging business for the Company, and "
+          "Representative acknowledges that they will have access to such information in the course of that "
+          "engagement. This Agreement sets out how Representative is engaged and compensated, and is intended to "
+          "protect the Company’s legitimate business interests."),
+
+    # 2
+    ("h3", "2. Engagement and Independent Contractor Status"),
+    ("cl", "2.1", "Services.", "Representative will identify and develop prospective clients for the Company’s "
+     "home staging services, including homeowners, sellers, real estate agents and teams, builders, and investors; "
+     "complete property consultations and previews as described in Section 3.6; deliver agent presentations as "
+     "described in Section 3.7; and support prospective clients until they sign a Company staging agreement."),
+    ("cl", "2.2", "Independent Contractor.", "Representative is an independent contractor, not an employee, "
+     "partner, or agent of the Company. Representative controls the manner, means, hours, and location of their "
+     "work, provides their own vehicle, phone, and equipment, and is not entitled to wages, overtime, benefits, "
+     "or expense reimbursement except as this Agreement states. Representative will provide a completed IRS Form "
+     "W-9 and is responsible for all of their own taxes. The Company will issue IRS Form 1099 as required by law."),
+    ("cl", "2.3", "Declaration of Independent Business Status.", "At signing, Representative will also sign a "
+     "Declaration of Independent Business Status under A.R.S. § 23-1601, which the Company will provide."),
+    ("cl", "2.4", "No Authority to Bind.", "Only the Company sets prices, approves any price adjustment, accepts or "
+     "declines an engagement, and signs staging agreements. Representative may not quote a price the Company has "
+     "not approved in writing, promise any term, discount, date, or result, or sign anything on the Company’s "
+     "behalf."),
+    ("cl", "2.5", "Exclusivity in Staging and Design.", "During the term of this Agreement, Representative will not "
+     "sell, promote, or refer home staging or interior design services for any person or business other than the "
+     "Company. Representative may perform other work that does not compete with the Company."),
+    ("cl", "2.6", "Insurance.", "Representative will maintain automobile liability insurance at no less than the "
+     "minimum required by Arizona law on any vehicle used for Company business, and will provide proof of coverage "
+     "on request. Representative is responsible for their own vehicle, travel, and personal property."),
+
+    # 3
+    ("h3", "3. Compensation"),
+    ("cl", "3.1", "Overview.", "Representative earns three types of compensation, and only these: (a) a commission "
+     "on each Qualifying Staging Agreement, (b) a Consultation Fee, and (c) an Agent Presentation Fee. Each is "
+     "defined below. There is no salary, draw, or retainer."),
+    ("cl", "3.2", "Qualifying Staging Agreement; Initial Staging Fee.", "A “Qualifying Staging Agreement” is a "
+     "staging agreement signed by the Company and a client from a Registered Account (Section 4) while it is "
+     "protected. The “Initial Staging Fee” is the total fee for the initial staging term stated in that "
+     "agreement, after any price adjustment the Company approves. It excludes sales tax, extension and renewal "
+     "fees, damage and cleaning charges, reimbursable costs, furniture or inventory sales, and design or "
+     "renovation services, unless the Company agrees otherwise in writing."),
+    ("cl", "3.3", "Commission Rate.", "The commission is a percentage of the Initial Staging Fee, set by the tier "
+     "the Initial Staging Fee falls in, as shown in Exhibit A. The rate for that tier applies to the entire Initial "
+     "Staging Fee, not only to the portion above the tier’s starting amount."),
+    ("table", ["Initial Staging Fee", "Commission rate"], "TIERS"),
+    ("cl", "3.4", "Minimum Staging Fee.", "The Company’s minimum Initial Staging Fee is $5,000. The Company may, "
+     "in its sole discretion and in writing, approve a lower fee for strategic reasons. An approved agreement below "
+     "$5,000 earns a commission of 5%."),
+    ("cl", "3.5", "Changes in Scope.", "If the Company and the client sign a change to the Initial Staging Fee before "
+     "installation, the commission is recalculated on the revised fee, including the tier. Changes after "
+     "installation do not change the commission."),
+    ("cl", "3.6", "Consultation Fee.", f"Representative earns a Consultation Fee of {money(CONSULT_FEE)} for each "
+     "completed consultation. A completed consultation means holding the necessary calls and meetings with the "
+     "prospective client (the homeowner, seller, buyer, or their agent), and going to the residence and completing "
+     "the preview of the residence using the Company app, “DSD Studio,” or another process the Company has "
+     "approved in advance, including capturing videos and photos of all areas inside and outside the residence. "
+     "The Consultation Fee is inclusive of all time, travel time, and travel-related costs. A Consultation Fee is "
+     "earned only when all of the following are true:"),
+    ("ul", [
+        "the property belongs to, or is listed by, a Registered Account (not a House Account);",
+        "the consultation was logged in the Company’s client system before it took place;",
+        "the complete preview, with all photos and videos, is uploaded to DSD Studio within one (1) business day "
+        "after the visit; and",
+        "no Consultation Fee has already been paid for the same property in the prior twelve (12) months.",
+    ]),
+    ("p", "The Consultation Fee is earned whether or not the client signs a staging agreement, and is in addition to "
+          "any commission."),
+    ("cl", "3.7", "Agent Presentation Fee.", f"Representative earns an Agent Presentation Fee of "
+     f"{money(PRESENTATION_FEE)} for each presentation or lunch and learn at a real estate office that is scheduled "
+     "and approved by the Company in advance, lasts at least twenty (20) minutes, and is attended by at least two (2) "
+     "real estate agents other than Representative. Any approved event longer than ninety (90) minutes is paid at a "
+     f"fixed {money(LONG_EVENT_FEE)} instead. Representative will log the attendees’ names and contact details in "
+     "the Company’s client system within two (2) business days. These fees are inclusive of all time, travel "
+     "time, and travel-related costs. The Company pays for Company marketing collateral and for meals, snacks, and "
+     "sponsorships it approves in writing in advance."),
+    ("cl", "3.8", "When Compensation Is Earned and Paid.", "A commission is earned when the Company receives payment "
+     "in full of the Initial Staging Fee. Consultation and Agent Presentation Fees are earned when the requirements "
+     "above are met. The Company pays all earned compensation by electronic transfer by the fifteenth (15th) day of "
+     "the month after it is earned, with a statement listing each item."),
+    ("cl", "3.9", "Refunds.", "If the Company refunds all or part of an Initial Staging Fee, the commission on the "
+     "refunded amount is reversed. The Company may deduct a reversed commission from Representative’s next "
+     "payments, and will show each deduction on the statement. Consultation and Agent Presentation Fees are not "
+     "reversed."),
+    ("cl", "3.10", "Statement Review.", "Representative may question any statement in writing within sixty (60) days "
+     "after receiving it, and the Company will make the related records available for review. The Parties will "
+     "resolve any difference promptly and in good faith."),
+    ("cl", "3.11", "Expenses.", "Representative pays their own expenses. The Company reimburses only expenses it "
+     "approves in writing before they are incurred."),
+
+    # 4
+    ("h3", "4. Accounts and Lead Registration"),
+    ("cl", "4.1", "House Accounts.", "A “House Account” is any real estate agent, brokerage team, builder, "
+     "investor, homeowner, or other client with whom the Company has done business in the twelve (12) months before "
+     "the date Representative registers them. “Done business” means the Company signed a staging, design, or "
+     "other services agreement with that person, or with a client for a property that person listed or referred. "
+     "No commission, Consultation Fee, or Agent Presentation Fee is paid on a House Account. Exhibit B lists the "
+     "House Accounts known at signing; any account meeting this definition is a House Account whether or not it is "
+     "listed."),
+    ("cl", "4.2", "Win-Back Accounts.", "An agent or client with whom the Company has done business before, but not "
+     "in the twelve (12) months before registration, is a “Win-Back Account.” Representative is compensated on "
+     "a Win-Back Account the same as on a new account."),
+    ("cl", "4.3", "Registration.", "Representative registers a prospective account by entering it in the Company’s "
+     "client system before the first consultation or presentation. The Company will confirm in writing within two (2) "
+     "business days whether the account is accepted as a “Registered Account” or is a House Account. When two "
+     "sources claim the same account, the first complete registration controls."),
+    ("cl", "4.4", "Protection Period.", "A Registered Account is protected for Representative for six (6) months from "
+     "registration. If a Qualifying Staging Agreement is signed during that time, protection extends to twelve (12) "
+     "months from the date that first agreement was signed, and Representative earns commission on every staging "
+     "agreement the account signs during that period, whether or not Representative arranged it personally. When "
+     "protection ends, the account becomes a House Account."),
+
+    # 5
+    ("h3", "5. Standards of Conduct"),
+    ("cl", "5.1", "Brand and Materials.", "Representative will present the Company accurately and professionally, use "
+     "only marketing materials, price information, and messaging the Company has approved, and follow the Company’s "
+     "brand guidelines."),
+    ("cl", "5.2", "Client Homes.", "Representative will treat every residence with care, enter only with the owner’s "
+     "or listing agent’s authorization, follow lockbox and showing rules, and keep photographs and videos to the "
+     "property itself, without people, personal documents, or other private information."),
+    ("cl", "5.3", "Client System.", "Representative will log every prospect, call, meeting, consultation, and "
+     "presentation in the Company’s client system promptly and accurately. Compensation is calculated from those "
+     "records."),
+    ("cl", "5.4", "Compliance with Law.", "Representative will comply with all laws that apply to their outreach, "
+     "including telemarketing, do-not-call, text messaging, email, and privacy laws, and will honor every opt-out "
+     "request."),
+
+    # 6
+    ("h3", "6. Recording of Calls and Meetings"),
+    ("cl", "6.1", "Recording Expected.", "Representative acknowledges that the Company expects Representative to record "
+     "calls, virtual meetings, and in-person consultations with prospective clients and agents, using recording and "
+     "note-taking tools the Company approves, including AI note-taking tools, and to save those recordings to the "
+     "Company’s systems."),
+    ("cl", "6.2", "Representative’s Consent.", "Representative consents to the Company recording, transcribing, and "
+     "storing any call, virtual meeting, or in-person meeting in which Representative takes part with the Company, or "
+     "on the Company’s behalf, for the whole term of this Agreement, without separate notice each time. The Company "
+     "may use these recordings for quality, training, client service, compliance, verifying compensation, and "
+     "resolving disputes."),
+    ("cl", "6.3", "Consent of Others.", "Representative is responsible for following the recording laws that apply to "
+     "each conversation. When any participant is outside Arizona, or the law requires the consent of everyone in the "
+     "conversation, Representative will tell all participants at the start that the conversation is being recorded "
+     "and obtain their consent before recording."),
+    ("cl", "6.4", "Ownership of Recordings.", "All recordings, transcripts, and notes made for Company business are the "
+     "Company’s property and Confidential Information. Representative will not keep personal copies after this "
+     "Agreement ends."),
+    ("initials", "Representative has read this Section 6, has had the opportunity to ask questions about it, and "
+                 "understands that calls and meetings are and will be recorded as described. Representative will "
+                 "not later claim to have been unaware that calls and meetings were being recorded."),
+
+    # 7 (Non-Disclosure, base section 2)
+    ("h3", "7. Non-Disclosure of Confidential Information"),
+    ("cl", "7.1", "Definition.", "“Confidential Information” includes, without limitation, all business "
+     "information relating to the Company’s operations, clients, pricing, vendor relationships, staging methods, "
+     "design processes, marketing strategies, financial arrangements, contracts, and other proprietary data, whether "
+     "oral, written, or electronic."),
+    ("cl", "7.2", "Obligations.", "Representative shall not, during or after their engagement, disclose, use, copy, or "
+     "permit the disclosure or use of any Confidential Information except as expressly authorized by the Company."),
+    ("cl", "7.3", "Duration.", "These confidentiality obligations shall survive termination of Representative’s "
+     "relationship with the Company and remain in effect for a period of three (3) years following the end of "
+     "engagement."),
+
+    # 8 (Non-Compete, base section 3)
+    ("h3", "8. Non-Compete"),
+    ("cl", "8.1", "Restriction.", "Representative agrees that for a period of eighteen (18) months following "
+     "termination of their engagement with the Company, they shall not, directly or indirectly, own, operate, be "
+     "employed by, consult for, or otherwise provide services to any business engaged primarily in home staging or "
+     "interior design services within a 150-mile radius of the Company’s Tucson office. If the Company does not "
+     "commence, or ceases, operations in the Phoenix metropolitan area during such period, this restriction shall "
+     "automatically be limited to the Tucson metropolitan area and its surrounding market."),
+    ("cl", "8.2", "Reasonableness.", "Representative acknowledges that this restriction is reasonable in scope and "
+     "duration and necessary to protect the Company’s legitimate business interests."),
+
+    # 9 (Non-Solicitation, base section 4)
+    ("h3", "9. Non-Solicitation"),
+    ("cl", "9.1", "Clients.", "Representative shall not, for a period of two (2) years following termination, directly "
+     "or indirectly solicit, divert, or attempt to solicit business from any client, past client, or prospective "
+     "client of the Company with whom Representative had contact or access to information during their engagement."),
+    ("cl", "9.2", "Personnel.", "Representative shall not, for the same two-year period, directly or indirectly "
+     "solicit, recruit, induce, hire, or engage (whether as an employee, contractor, consultant, partner, or in any "
+     "other professional capacity) any current or former employee, contractor, or consultant of the Company. This "
+     "restriction applies only to professional or business engagements and shall not prohibit Representative from "
+     "maintaining or developing personal, non-business social relationships with such individuals."),
+    ("cl", "9.3", "Vendors/Partners.", "Representative shall not, for the same two-year period, solicit, interfere "
+     "with, or attempt to divert any vendor, supplier, builder, realtor, or referral partner of the Company, "
+     "including engaging them in any capacity that competes with the Company."),
+
+    # 10 (Ownership, base section 5, plus client data)
+    ("h3", "10. Ownership of Work Product and Social Media Content"),
+    ("cl", "10.1", "Company Ownership.", "All staging designs, concepts, photographs, layouts, or other work product "
+     "created by Representative during their engagement shall be the sole property of the Company. This includes "
+     "property previews, photographs and videos captured in DSD Studio, prospect and client lists, and all records "
+     "in the Company’s client system."),
+    ("cl", "10.2", "Social Media Content.", "Representative may, with the Company’s permission, take and post "
+     "photographs or content related to work performed for the Company on their personal or professional social "
+     "media accounts. Any such posts must prominently tag or otherwise credit Desert Sky Design in a manner that is "
+     "reasonably visible to viewers."),
+    ("cl", "10.3", "Inquiries and Leads.", "If any third party solicits, inquires about, or seeks staging or design "
+     "services as a result of such postings, Representative shall immediately and exclusively direct such inquiries "
+     "to the Company. Representative shall not accept or pursue such opportunities on their own behalf or on behalf "
+     "of another business."),
+    ("cl", "10.4", "Use After Engagement Ends.", "Upon termination of Representative’s engagement with the Company, "
+     "Representative shall not continue to post, republish, or otherwise use photographs, designs, or other content "
+     "created during their engagement without the Company’s prior written consent. Any previously published "
+     "content may remain live, provided it continues to prominently credit Desert Sky Design, and Representative "
+     "does not represent the work as their own or as connected with another business."),
+
+    # 11
+    ("h3", "11. Term and Termination"),
+    ("cl", "11.1", "Term.", "This Agreement begins on the Effective Date and continues until either Party ends it."),
+    ("cl", "11.2", "Termination.", "Either Party may end this Agreement for any reason with fourteen (14) days’ "
+     "written notice. The Company may end it immediately by written notice for dishonesty, a breach of Sections 6 "
+     "through 10, or conduct that harms the Company’s reputation."),
+    ("cl", "11.3", "Compensation After Termination.", "Representative will be paid all compensation earned through the "
+     "termination date within thirty (30) days after termination. Representative also earns commission on any "
+     "Qualifying Staging Agreement signed within sixty (60) days after termination with a Registered Account for "
+     "which Representative completed a consultation before termination; each such commission is paid within "
+     "fourteen (14) days after the Company receives payment in full. No other compensation is earned after "
+     "termination."),
+    ("cl", "11.4", "Return of Property.", "On termination, Representative will return all Company materials and "
+     "property, and will stop using the Company’s client system, DSD Studio, and any Company accounts."),
+
+    # 12
+    ("h3", "12. Responsibility for Claims"),
+    ("cl", "12.1", "Representative’s Responsibility.", "Representative will indemnify and hold the Company harmless "
+     "from claims, losses, and reasonable attorney’s fees caused by Representative’s negligence, "
+     "misrepresentations, violation of law (including recording and telemarketing laws), or use of a vehicle."),
+    ("cl", "12.2", "Company’s Responsibility.", "The Company is responsible for its staging services, including "
+     "installation and removal, and will indemnify and hold Representative harmless from claims, losses, and "
+     "reasonable attorney’s fees caused by them."),
+
+    # 13 (Remedies, base section 6)
+    ("h3", "13. Remedies"),
+    ("p", "Representative acknowledges that any breach of Sections 7 through 10 of this Agreement will cause "
+          "irreparable harm to the Company. Accordingly, the Company shall be entitled to seek:"),
+    ("ul", ["Injunctive relief (immediate court order to stop violation),",
+            "Recovery of actual damages,",
+            "Reasonable attorney’s fees and costs incurred in enforcing this Agreement."]),
+
+    # 14
+    ("h3", "14. Governing Law & Venue"),
+    ("p", "This Agreement shall be governed by and construed in accordance with the laws of the State of Arizona. "
+          "Venue for any dispute shall be in the state or federal courts located in Pima County, Arizona."),
+
+    # 15
+    ("h3", "15. Miscellaneous"),
+    ("cl", "15.1", "Entire Agreement.", "This Agreement, including its Exhibits, constitutes the full understanding of "
+     "the Parties and supersedes all prior discussions and proposals."),
+    ("cl", "15.2", "Amendments.", "This Agreement may only be amended in writing signed by both Parties. The Company "
+     "may update the House Account list in Exhibit B under Section 4.1 without an amendment."),
+    ("cl", "15.3", "Severability.", "If any provision is found unenforceable, the remainder shall remain in full force "
+     "and effect."),
+    ("cl", "15.4", "Assignment.", "Representative may not assign this Agreement. The Company may assign it to a "
+     "successor to its business."),
+    ("cl", "15.5", "Notices.", "Notices must be in writing and sent by email to the addresses below the signatures, or "
+     "to a new address a Party provides by notice."),
+    ("cl", "15.6", "Signed Copy and Receipt.", "The Company will give Representative a copy of this Agreement signed by "
+     "both Parties, and Representative will sign the receipt in Exhibit C, as A.R.S. § 44-1798.01 requires."),
+    ("cl", "15.7", "Electronic Signatures.", "Electronic signatures and copies are as valid as originals."),
+    ("cl", "15.8", "Survival.", "Sections 3.8 through 3.10, 6.4, and 7 through 15 survive termination."),
+
+    # 16
+    ("h3", "16. Execution"),
+    ("p", "By signing below, Representative acknowledges that they have read, understood, and voluntarily agreed to "
+          "the terms of this Agreement."),
+    ("sig",),
+
+    # Exhibits
+    ("exhibit", "EXHIBIT A", "Commission Schedule and Examples"),
+    ("p", "The rate for the tier the Initial Staging Fee falls in applies to the entire Initial Staging Fee "
+          "(Section 3.3)."),
+    ("table", ["Initial Staging Fee", "Commission rate"], "TIERS"),
+    ("p", "**Examples.** Each example assumes one completed consultation on a Registered Account."),
+    ("table", ["Initial Staging Fee", "Rate", "Commission", "With Consultation Fee"], "EXAMPLES"),
+
+    ("exhibit", "EXHIBIT B", "House Accounts"),
+    ("p", "The following agents, teams, builders, investors, and clients are House Accounts as of the Effective Date "
+          "(Section 4.1). An account that meets the House Account definition is a House Account whether or not it "
+          "appears here."),
+    ("table", ["Name", "Brokerage or company", "Most recent engagement"], "BLANK8"),
+
+    ("exhibit", "EXHIBIT C", "Receipt of Signed Agreement"),
+    ("p", "Representative acknowledges receiving a copy of this Independent Sales Representative Agreement, "
+          "including Exhibits A and B, signed by both Parties."),
+    ("receipt",),
+]
