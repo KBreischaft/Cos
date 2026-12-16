@@ -25,17 +25,21 @@ TITLE = "Independent Sales Representative Agreement"
 
 # Commission ladder: (low, high or None, rate, label). The rate for the tier the
 # Initial Staging Fee falls in applies to the WHOLE fee (Section 3.3).
+# Thresholds sit at $X,500 so the Company's standard $X,750 price points land inside a
+# tier, never just below one (Kyle, 2026-12-16).
 TIERS = [
     (0, 4999.99, 0.05, "Under $5,000 (approved exceptions only, Section 3.4)"),
-    (5000, 7499.99, 0.07, "$5,000 to $7,499"),
-    (7500, 9999.99, 0.09, "$7,500 to $9,999"),
-    (10000, 14999.99, 0.11, "$10,000 to $14,999"),
-    (15000, None, 0.13, "$15,000 and above"),
+    (5000, 6499.99, 0.07, "$5,000 to $6,499"),
+    (6500, 8499.99, 0.08, "$6,500 to $8,499"),
+    (8500, 10499.99, 0.10, "$8,500 to $10,499"),
+    (10500, 12499.99, 0.12, "$10,500 to $12,499"),
+    (12500, 15499.99, 0.15, "$12,500 to $15,499"),
+    (15500, None, 0.20, "$15,500 and above"),
 ]
 CONSULT_FEE = 165
 PRESENTATION_FEE = 100
 LONG_EVENT_FEE = 150
-EXAMPLE_FEES = [5000, 6500, 7500, 9999, 10000, 12500, 15000, 20000]
+EXAMPLE_FEES = [5750, 6750, 7750, 8750, 9750, 10750, 11750, 12750, 14750, 15750]
 
 
 def rate_for(fee):
@@ -46,7 +50,9 @@ def rate_for(fee):
 
 
 def money(n):
-    return f"${n:,.0f}"
+    from decimal import Decimal, ROUND_HALF_UP
+    n = Decimal(str(n)).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+    return f"${n:,.0f}" if n == n.to_integral_value() else f"${n:,.2f}"
 
 
 def tier_rows():
@@ -57,7 +63,7 @@ def example_rows():
     rows = []
     for f in EXAMPLE_FEES:
         r = rate_for(f)
-        c = round(f * r)
+        c = f * r
         rows.append([money(f), f"{int(round(r * 100))}%", money(c), money(c + CONSULT_FEE)])
     return rows
 
@@ -86,7 +92,7 @@ BLOCKS = [
      "described in Section 3.7; and support prospective clients until they sign a Company staging agreement."),
     ("cl", "2.2", "Independent Contractor.", "Representative is an independent contractor, not an employee, "
      "partner, or agent of the Company. Representative controls the manner, means, hours, and location of their "
-     "work, provides their own vehicle, phone, and equipment, and is not entitled to wages, overtime, benefits, "
+     "work, may decline any request for services, provides their own vehicle, phone, and equipment, and is not entitled to wages, overtime, benefits, "
      "or expense reimbursement except as this Agreement states. Representative will provide a completed IRS Form "
      "W-9 and is responsible for all of their own taxes. The Company will issue IRS Form 1099 as required by law."),
     ("cl", "2.3", "Declaration of Independent Business Status.", "At signing, Representative will also sign a "
@@ -160,6 +166,11 @@ BLOCKS = [
      "resolve any difference promptly and in good faith."),
     ("cl", "3.11", "Expenses.", "Representative pays their own expenses. The Company reimburses only expenses it "
      "approves in writing before they are incurred."),
+    ("cl", "3.12", "Changes to Compensation.", "The Company may change the commission rates, tiers, Consultation "
+     "Fee, or Agent Presentation Fee at any time by giving Representative sixty (60) days’ written notice. A "
+     "change applies only to staging agreements signed, and to consultations and presentations completed, on or "
+     "after the date the change takes effect. A change never reduces compensation on a staging agreement signed, "
+     "or on work completed, before that date."),
 
     # 4
     ("h3", "4. Accounts and Lead Registration"),
@@ -214,8 +225,8 @@ BLOCKS = [
      "conversation, Representative will tell all participants at the start that the conversation is being recorded "
      "and obtain their consent before recording."),
     ("cl", "6.4", "Ownership of Recordings.", "All recordings, transcripts, and notes made for Company business are the "
-     "Company’s property and Confidential Information. Representative will not keep personal copies after this "
-     "Agreement ends."),
+     "Company’s property and Confidential Information, and Section 11.4 applies to them when this Agreement "
+     "ends."),
     ("initials", "Representative has read this Section 6, has had the opportunity to ask questions about it, and "
                  "understands that calls and meetings are and will be recorded as described. Representative will "
                  "not later claim to have been unaware that calls and meetings were being recorded."),
@@ -289,8 +300,20 @@ BLOCKS = [
      "which Representative completed a consultation before termination; each such commission is paid within "
      "fourteen (14) days after the Company receives payment in full. No other compensation is earned after "
      "termination."),
-    ("cl", "11.4", "Return of Property.", "On termination, Representative will return all Company materials and "
-     "property, and will stop using the Company’s client system, DSD Studio, and any Company accounts."),
+    ("cl", "11.4", "Return of Property and Information.", "Within ten (10) calendar days after this Agreement ends, "
+     "whichever Party ends it and for whatever reason, Representative will:"),
+    ("ul", [
+        "return all Company property and materials, including marketing collateral, signage, keys, access devices, "
+        "and lockbox codes;",
+        "give the Company any recordings, photographs, videos, notes, and prospect or client information made for "
+        "Company business that are not already in the Company’s systems;",
+        "permanently delete all Confidential Information, including those items, from every personal device, email, "
+        "cloud storage, and other account Representative controls;",
+        "stop using the Company’s client system, DSD Studio, and all Company accounts; and",
+        "confirm in writing to the Company that each of these steps is complete.",
+    ]),
+    ("p", "Content Representative published on social media with the Company’s permission may stay posted as "
+          "Section 10.4 allows."),
 
     # 12
     ("h3", "12. Responsibility for Claims"),
@@ -318,8 +341,9 @@ BLOCKS = [
     ("h3", "15. Miscellaneous"),
     ("cl", "15.1", "Entire Agreement.", "This Agreement, including its Exhibits, constitutes the full understanding of "
      "the Parties and supersedes all prior discussions and proposals."),
-    ("cl", "15.2", "Amendments.", "This Agreement may only be amended in writing signed by both Parties. The Company "
-     "may update the House Account list in Exhibit B under Section 4.1 without an amendment."),
+    ("cl", "15.2", "Amendments.", "This Agreement may only be amended in writing signed by both Parties, except that "
+     "the Company may change compensation under Section 3.12 and update the House Account list in Exhibit B under "
+     "Section 4.1 without an amendment."),
     ("cl", "15.3", "Severability.", "If any provision is found unenforceable, the remainder shall remain in full force "
      "and effect."),
     ("cl", "15.4", "Assignment.", "Representative may not assign this Agreement. The Company may assign it to a "
@@ -342,7 +366,8 @@ BLOCKS = [
     ("p", "The rate for the tier the Initial Staging Fee falls in applies to the entire Initial Staging Fee "
           "(Section 3.3)."),
     ("table", ["Initial Staging Fee", "Commission rate"], "TIERS"),
-    ("p", "**Examples.** Each example assumes one completed consultation on a Registered Account."),
+    ("p", "**Examples.** These are the Company’s standard price points. Each example assumes one completed "
+          "consultation on a Registered Account."),
     ("table", ["Initial Staging Fee", "Rate", "Commission", "With Consultation Fee"], "EXAMPLES"),
 
     ("exhibit", "EXHIBIT B", "House Accounts"),

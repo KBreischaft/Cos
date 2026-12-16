@@ -211,6 +211,8 @@ p.witness{{margin-left:0 !important;border-top:1px solid var(--brass);padding-to
 .ex-label{{font-family:'Karla';font-weight:700;font-size:10pt;color:var(--brass);margin-bottom:2pt;}}
 .exhibit h2{{font-family:'Playfair Display';font-weight:600;font-size:17pt;color:var(--ink);margin:2pt 0 12pt;line-height:1.25;}}
 .receipt{{margin-top:24pt;}}
+.exhibit ~ table.t td{{padding:3.5pt 8pt 3.5pt 0;}}
+.exhibit ~ table.t{{margin-bottom:8pt;}}
 """
     body = (cover + f'<div class="body"><h1 class="doc-title">DESERT SKY DESIGN AZ, LLC<br>'
             f'{esc(C.TITLE.upper())}</h1>' + body_html() + "</div>")
