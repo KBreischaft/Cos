@@ -41,7 +41,8 @@ def main():
                 p = d.add_paragraph(style="List Bullet"); p.paragraph_format.left_indent = Inches(0.8); runs(p, x)
         elif k == "table":
             _, head, src = b
-            rows = C.tier_rows() if src == "TIERS" else C.example_rows() if src == "EXAMPLES" else [[""] * len(head)] * 8
+            rows = (src if isinstance(src, list) else C.tier_rows() if src == "TIERS"
+                    else C.example_rows() if src == "EXAMPLES" else [[""] * len(head)] * 8)
             t = d.add_table(rows=1, cols=len(head)); t.style = "Table Grid"
             for i, x in enumerate(head):
                 t.rows[0].cells[i].text = x; t.rows[0].cells[i].paragraphs[0].runs[0].bold = True

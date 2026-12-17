@@ -36,6 +36,29 @@ TIERS = [
     (12500, 15499.99, 0.15, "$12,500 to $15,499"),
     (15500, None, 0.20, "$15,500 and above"),
 ]
+DIBS_ROWS = [[t, "________"] for t in [
+    "(a) That the contractor is not insured under the contracting party’s health insurance coverage or workers’ "
+    "compensation insurance coverage.",
+    "(b) That the contracting party does not restrict the contractor’s ability to perform services for or through "
+    "other parties and the contractor is authorized to accept work from and perform work for other businesses and "
+    "individuals besides the contracting party.",
+    "(c) That the contractor has the right to accept or decline requests for services by or through the "
+    "contracting party.",
+    "(d) That the contracting party expects that the contractor provides services for other parties.",
+    "(e) That the contractor is not economically dependent on the services performed for or in connection with "
+    "the contracting party.",
+    "(f) That the contracting party does not dictate the performance, methods or process the contractor uses to "
+    "perform services.",
+    "(g) That the contracting party has the right to impose quality standards or a deadline for completion of "
+    "services performed, or both, but the contractor is authorized to determine the days worked and the time "
+    "periods of work.",
+    "(h) That the contractor will be paid by or through the contracting party based on the work the contractor is "
+    "contracted to perform and that the contracting party is not providing the contractor with a regular salary or "
+    "any minimum, regular payment.",
+    "(i) That the contractor is responsible for providing and maintaining all tools and equipment required to "
+    "perform the services performed.",
+    "(j) That the contractor is responsible for all expenses incurred by the contractor in performing the services.",
+]]
 CONSULT_FEE = 165
 PRESENTATION_FEE = 100
 LONG_EVENT_FEE = 150
@@ -88,22 +111,27 @@ BLOCKS = [
     ("h3", "2. Engagement and Independent Contractor Status"),
     ("cl", "2.1", "Services.", "Representative will identify and develop prospective clients for the Company’s "
      "home staging services, including homeowners, sellers, real estate agents and teams, builders, and investors; "
-     "complete property consultations and previews as described in Section 3.6; deliver agent presentations as "
+     "complete Previews as described in Section 3.6; deliver agent presentations as "
      "described in Section 3.7; and support prospective clients until they sign a Company staging agreement."),
     ("cl", "2.2", "Independent Contractor.", "Representative is an independent contractor, not an employee, "
      "partner, or agent of the Company. Representative controls the manner, means, hours, and location of their "
      "work, may decline any request for services, provides their own vehicle, phone, and equipment, and is not entitled to wages, overtime, benefits, "
      "or expense reimbursement except as this Agreement states. Representative will provide a completed IRS Form "
-     "W-9 and is responsible for all of their own taxes. The Company will issue IRS Form 1099 as required by law."),
+     "W-9 and is responsible for all of their own taxes. The Company will issue IRS Form 1099 as required by law. "
+     "The Company does not supervise or control how Representative performs the services. The requirements in "
+     "Sections 3.6, 3.7, and 4 describe the deliverables the Company needs to accept work and calculate "
+     "compensation; they do not govern how or when Representative works. Representative is not entitled to "
+     "workers’ compensation benefits from the Company."),
     ("cl", "2.3", "Declaration of Independent Business Status.", "At signing, Representative will also sign a "
-     "Declaration of Independent Business Status under A.R.S. § 23-1601, which the Company will provide."),
+     "Declaration of Independent Business Status under A.R.S. § 23-1601 in the form attached as Exhibit D."),
     ("cl", "2.4", "No Authority to Bind.", "Only the Company sets prices, approves any price adjustment, accepts or "
      "declines an engagement, and signs staging agreements. Representative may not quote a price the Company has "
      "not approved in writing, promise any term, discount, date, or result, or sign anything on the Company’s "
      "behalf."),
-    ("cl", "2.5", "Exclusivity in Staging and Design.", "During the term of this Agreement, Representative will not "
-     "sell, promote, or refer home staging or interior design services for any person or business other than the "
-     "Company. Representative may perform other work that does not compete with the Company."),
+    ("cl", "2.5", "Direct Competitors.", "During the term of this Agreement, Representative will not sell, "
+     "promote, or refer the services of any home staging or interior design business that competes directly with "
+     "the Company. Representative is free to do any other work, including design work for businesses that do not "
+     "compete directly with the Company, such as closet, cabinet, or organizing companies."),
     ("cl", "2.6", "Insurance.", "Representative will maintain automobile liability insurance at no less than the "
      "minimum required by Arizona law on any vehicle used for Company business, and will provide proof of coverage "
      "on request. Representative is responsible for their own vehicle, travel, and personal property."),
@@ -114,11 +142,12 @@ BLOCKS = [
      "on each Qualifying Staging Agreement, (b) a Consultation Fee, and (c) an Agent Presentation Fee. Each is "
      "defined below. There is no salary, draw, or retainer."),
     ("cl", "3.2", "Qualifying Staging Agreement; Initial Staging Fee.", "A “Qualifying Staging Agreement” is a "
-     "staging agreement signed by the Company and a client from a Registered Account (Section 4) while it is "
-     "protected. The “Initial Staging Fee” is the total fee for the initial staging term stated in that "
-     "agreement, after any price adjustment the Company approves. It excludes sales tax, extension and renewal "
-     "fees, damage and cleaning charges, reimbursable costs, furniture or inventory sales, and design or "
-     "renovation services, unless the Company agrees otherwise in writing."),
+     "staging agreement the Company signs for a property on which Representative is the primary point of contact "
+     "(Section 4.3) and whose client or agent is not a House Account (Section 4). The “Initial Staging Fee” is the "
+     "total fee for the initial staging term stated in that agreement, after any price adjustment the Company "
+     "approves. It excludes sales tax, extension and renewal fees, damage and cleaning charges, reimbursable costs, "
+     "furniture or inventory sales, and design or renovation services, unless the Company agrees otherwise in "
+     "writing. Representative does not need to complete a Preview to earn a commission."),
     ("cl", "3.3", "Commission Rate.", "The commission is a percentage of the Initial Staging Fee, set by the tier "
      "the Initial Staging Fee falls in, as shown in Exhibit A. The rate for that tier applies to the entire Initial "
      "Staging Fee, not only to the portion above the tier’s starting amount."),
@@ -130,17 +159,17 @@ BLOCKS = [
      "installation, the commission is recalculated on the revised fee, including the tier. Changes after "
      "installation do not change the commission."),
     ("cl", "3.6", "Consultation Fee.", f"Representative earns a Consultation Fee of {money(CONSULT_FEE)} for each "
-     "completed consultation. A completed consultation means holding the necessary calls and meetings with the "
-     "prospective client (the homeowner, seller, buyer, or their agent), and going to the residence and completing "
-     "the preview of the residence using the Company app, “DSD Studio,” or another process the Company has "
-     "approved in advance, including capturing videos and photos of all areas inside and outside the residence. "
+     "completed Preview. A “Preview” means holding the necessary calls and meetings with the prospective client "
+     "(the homeowner, seller, buyer, or their agent), going to the residence, and completing the preview of the "
+     "residence using the Company app, “DSD Studio,” or another process the Company has approved in advance, "
+     "including taking measurements and capturing videos and photos of all areas inside and outside the residence. "
      "The Consultation Fee is inclusive of all time, travel time, and travel-related costs. A Consultation Fee is "
      "earned only when all of the following are true:"),
     ("ul", [
-        "the property belongs to, or is listed by, a Registered Account (not a House Account);",
-        "the consultation was logged in the Company’s client system before it took place;",
-        "the complete preview, with all photos and videos, is uploaded to DSD Studio within one (1) business day "
-        "after the visit; and",
+        "the property’s client or agent is not a House Account;",
+        "the Preview was logged in the Company’s client system before it took place;",
+        "the complete Preview, with all measurements, photos, and videos, is uploaded to DSD Studio within one (1) "
+        "business day after the visit; and",
         "no Consultation Fee has already been paid for the same property in the prior twelve (12) months.",
     ]),
     ("p", "The Consultation Fee is earned whether or not the client signs a staging agreement, and is in addition to "
@@ -172,31 +201,32 @@ BLOCKS = [
      "approves in writing before they are incurred."),
     ("cl", "3.12", "Changes to Compensation.", "The Company may change the commission rates, tiers, Consultation "
      "Fee, or Agent Presentation Fee at any time by giving Representative sixty (60) days’ written notice. A "
-     "change applies only to staging agreements signed, and to consultations and presentations completed, on or "
+     "change applies only to staging agreements signed, and to Previews and presentations completed, on or "
      "after the date the change takes effect. A change never reduces compensation on a staging agreement signed, "
      "or on work completed, before that date."),
 
     # 4
-    ("h3", "4. Accounts and Lead Registration"),
+    ("h3", "4. Accounts"),
+    ("p", "Every client and agent is an account of the Company. This Section decides when Representative is paid "
+          "on an account."),
     ("cl", "4.1", "House Accounts.", "A “House Account” is any real estate agent, brokerage team, builder, "
      "investor, homeowner, or other client with whom the Company has done business in the twelve (12) months before "
-     "the date Representative registers them. “Done business” means the Company signed a staging, design, or "
-     "other services agreement with that person, or with a client for a property that person listed or referred. "
-     "No commission, Consultation Fee, or Agent Presentation Fee is paid on a House Account. Exhibit B lists the "
-     "House Accounts known at signing; any account meeting this definition is a House Account whether or not it is "
-     "listed."),
-    ("cl", "4.2", "Win-Back Accounts.", "An agent or client with whom the Company has done business before, but not "
-     "in the twelve (12) months before registration, is a “Win-Back Account.” Representative is compensated on "
-     "a Win-Back Account the same as on a new account."),
-    ("cl", "4.3", "Registration.", "Representative registers a prospective account by entering it in the Company’s "
-     "client system before the first consultation or presentation. The Company will confirm in writing within two (2) "
-     "business days whether the account is accepted as a “Registered Account” or is a House Account. When two "
-     "sources claim the same account, the first complete registration controls."),
-    ("cl", "4.4", "Protection Period.", "A Registered Account is protected for Representative for six (6) months from "
-     "registration. If a Qualifying Staging Agreement is signed during that time, protection extends to twelve (12) "
-     "months from the date that first agreement was signed, and Representative earns commission on every staging "
-     "agreement the account signs during that period, whether or not Representative arranged it personally. When "
-     "protection ends, the account becomes a House Account."),
+     "Representative first logs them in the Company’s client system. “Done business” means the Company signed a "
+     "staging, design, or other services agreement with that person, or with a client for a property that person "
+     "listed or referred. No commission, Consultation Fee, or Agent Presentation Fee is paid on a House Account. "
+     "Exhibit B lists the House Accounts known at signing; any account meeting this definition is a House Account "
+     "whether or not it is listed."),
+    ("cl", "4.2", "Representative’s Accounts.", "Any agent or client that is not a House Account when "
+     "Representative first logs it in the Company’s client system is a “Representative’s Account.” This includes "
+     "agents and clients the Company worked with more than twelve (12) months earlier and has won back. If more "
+     "than one person logs the same account, the first entry in the client system controls. A Representative’s "
+     "Account stays with Representative for twenty-four (24) months from the date the Company signs its first "
+     "staging agreement with that account. After that, it becomes a House Account."),
+    ("cl", "4.3", "Primary Point of Contact.", "Representative earns commission on a Representative’s Account "
+     "only for a property on which Representative is the primary point of contact. That means Representative leads "
+     "the Company’s communication with the client or agent about that property through the signing of the staging "
+     "agreement, as recorded in the Company’s client system. If someone else at the Company is the primary point of "
+     "contact for a property, no commission is paid to Representative on that property."),
 
     # 5
     ("h3", "5. Standards of Conduct"),
@@ -206,9 +236,9 @@ BLOCKS = [
     ("cl", "5.2", "Client Homes.", "Representative will treat every residence with care, enter only with the owner’s "
      "or listing agent’s authorization, follow lockbox and showing rules, and keep photographs and videos to the "
      "property itself, without people, personal documents, or other private information."),
-    ("cl", "5.3", "Client System.", "Representative will log every prospect, call, meeting, consultation, and "
-     "presentation in the Company’s client system promptly and accurately. Compensation is calculated from those "
-     "records."),
+    ("cl", "5.3", "Client System.", "Representative will log accounts, Previews, and presentations in the "
+     "Company’s client system as Sections 3.6, 3.7, and 4 require, so the Company can confirm House Account status "
+     "and calculate compensation."),
     ("cl", "5.4", "Compliance with Law.", "Representative will comply with all laws that apply to their outreach, "
      "including telemarketing, do-not-call, text messaging, email, and privacy laws, and will honor every opt-out "
      "request."),
@@ -266,8 +296,8 @@ BLOCKS = [
     ("h3", "9. Non-Solicitation"),
     ("cl", "9.1", "Clients and Agents.", "For twelve (12) months after this Agreement ends, Representative will "
      "not, on behalf of any home staging business other than the Company, solicit home staging business from "
-     "(a) any Registered Account, or any client or real estate agent with whom Representative communicated about "
-     "Company business; or (b) any other client or real estate agent the Company did business with during the "
+     "(a) any Representative’s Account, or any client or real estate agent with whom Representative communicated "
+     "about Company business; or (b) any other client or real estate agent the Company did business with during the "
      "twelve (12) months before this Agreement ended. The Company will give Representative a list of the clients "
      "and agents covered by (b) on request."),
     ("cl", "9.2", "Staff.", "For twelve (12) months after this Agreement ends, Representative will not solicit or "
@@ -315,7 +345,7 @@ BLOCKS = [
      "signed before the termination date, the commission is earned when the Company receives payment in full, even "
      "if that happens after termination, and is paid within fourteen (14) days after the Company receives it. "
      "(c) Representative also earns commission on any Qualifying Staging Agreement signed within thirty (30) days "
-     "after termination with a Registered Account for which Representative completed a consultation before "
+     "after termination for a property on which Representative was the primary point of contact before "
      "termination, paid within fourteen (14) days after the Company receives payment in full. (d) Except as stated "
      "in (a) through (c), no compensation is earned after termination."),
     ("cl", "11.4", "Return of Property and Information.", "Within ten (10) calendar days after this Agreement ends, "
@@ -384,8 +414,8 @@ BLOCKS = [
     ("p", "The rate for the tier the Initial Staging Fee falls in applies to the entire Initial Staging Fee "
           "(Section 3.3)."),
     ("table", ["Initial Staging Fee", "Commission rate"], "TIERS"),
-    ("p", "**Examples.** These are the Company’s standard price points. Each example assumes one completed "
-          "consultation on a Registered Account."),
+    ("p", "**Examples.** These are the Company’s standard price points. The last column adds one "
+          "Consultation Fee, earned only if Representative also completed the Preview (Section 3.6)."),
     ("table", ["Initial Staging Fee", "Rate", "Commission", "With Consultation Fee"], "EXAMPLES"),
 
     ("exhibit", "EXHIBIT B", "House Accounts"),
@@ -396,6 +426,27 @@ BLOCKS = [
 
     ("exhibit", "EXHIBIT C", "Receipt of Signed Agreement"),
     ("p", "Representative acknowledges receiving a copy of this Independent Sales Representative Agreement, "
-          "including Exhibits A and B, signed by both Parties."),
+          "including Exhibits A, B, and D, signed by both Parties."),
     ("receipt",),
+
+    ("exhibit", "EXHIBIT D", "Declaration of Independent Business Status"),
+    ("p", f"This declaration of independent business status is made by {REP_NAME} (contractor) in relation to "
+          "services performed by the contractor for or in connection with Desert Sky Design AZ, LLC (contracting "
+          "party). The contractor states and declares the following:"),
+    ("p", "1. The contractor acknowledges that the contractor operates the contractor’s own independent business "
+          "and is providing services for or in connection with the contracting party as an independent contractor."),
+    ("p", "2. The contractor acknowledges that the contractor is not an employee of the contracting party and the "
+          "services rendered for or in connection with the contracting party do not establish any right to "
+          "unemployment benefits or any other right arising from an employment relationship."),
+    ("p", "3. The contractor is responsible for all tax liability associated with payments received from or through "
+          "the contracting party and the contracting party will not withhold any taxes from payments to the "
+          "contractor."),
+    ("p", "4. The contractor is responsible for obtaining and maintaining any required registration, licenses or "
+          "other authorization necessary for the services rendered by the contractor."),
+    ("p", "5. The contractor acknowledges at least six of the following (contractor initials each that applies):"),
+    ("table", ["Statement", "Initials"], DIBS_ROWS),
+    ("p", "6. The contractor acknowledges that the terms set forth in this declaration apply to the contractor, the "
+          "contractor’s employees and the contractor’s independent contractors."),
+    ("p", "Contractor signature: ______________________________"),
+    ("p", "Date: ______________________"),
 ]

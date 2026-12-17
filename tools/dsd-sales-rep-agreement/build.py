@@ -106,6 +106,9 @@ def body_html():
             out.append('<ul class="terms-list">' + "".join(f"<li>{rich(x)}</li>" for x in b[1]) + "</ul>")
         elif k == "table":
             _, head, src = b
+            if isinstance(src, list):
+                out.append(table_html(head, src, "decl"))
+                continue
             rows = (C.tier_rows() if src == "TIERS" else C.example_rows() if src == "EXAMPLES"
                     else [[""] * len(head) for _ in range(8)])
             out.append(table_html(head, rows, "blank" if src.startswith("BLANK") else ""))
@@ -213,6 +216,10 @@ p.witness{{margin-left:0 !important;border-top:1px solid var(--brass);padding-to
 .receipt{{margin-top:24pt;}}
 .exhibit ~ table.t td{{padding:3.5pt 8pt 3.5pt 0;}}
 .exhibit ~ table.t{{margin-bottom:8pt;}}
+table.t.decl{{break-inside:auto;}}
+table.t.decl td{{font-size:9.5pt;vertical-align:bottom;}}
+table.t.decl td:last-child{{width:1in;white-space:nowrap;color:var(--stone);}}
+table.t.decl tr{{break-inside:avoid;}}
 """
     body = (cover + f'<div class="body"><h1 class="doc-title">DESERT SKY DESIGN AZ, LLC<br>'
             f'{esc(C.TITLE.upper())}</h1>' + body_html() + "</div>")
