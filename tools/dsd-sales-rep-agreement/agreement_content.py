@@ -379,6 +379,8 @@ BLOCKS = [
     ("ul", ["Injunctive relief (immediate court order to stop violation),",
             "Recovery of actual damages,",
             "Reasonable attorney’s fees and costs incurred in enforcing this Agreement."]),
+    ("p", "Nothing in this Agreement limits any right or remedy Representative has under A.R.S. §§ 44-1798 "
+          "through 44-1798.05."),
 
     # 14
     ("h3", "14. Governing Law & Venue"),
