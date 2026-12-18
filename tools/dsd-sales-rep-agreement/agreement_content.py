@@ -275,12 +275,20 @@ BLOCKS = [
     ("cl", "7.1", "Definition.", "“Confidential Information” includes, without limitation, all business "
      "information relating to the Company’s operations, clients, pricing, vendor relationships, staging methods, "
      "design processes, marketing strategies, financial arrangements, contracts, and other proprietary data, whether "
-     "oral, written, or electronic."),
+     "oral, written, or electronic. Confidential Information does not include information that (a) is or becomes "
+     "public through no fault of Representative, (b) Representative knew before the engagement without a duty of "
+     "confidence, or (c) Representative receives from a third party who may lawfully disclose it."),
     ("cl", "7.2", "Obligations.", "Representative shall not, during or after their engagement, disclose, use, copy, or "
      "permit the disclosure or use of any Confidential Information except as expressly authorized by the Company."),
-    ("cl", "7.3", "Duration.", "These confidentiality obligations shall survive termination of Representative’s "
-     "relationship with the Company and remain in effect for a period of three (3) years following the end of "
-     "engagement."),
+    ("cl", "7.3", "Duration.", "These obligations last during the engagement and for three (3) years after it "
+     "ends, except that obligations for the Company’s trade secrets, including non-public client and prospect lists, "
+     "pricing models, and vendor terms, last for as long as the information remains a trade secret under applicable "
+     "law."),
+    ("cl", "7.4", "Protected Disclosures.", "Nothing in this Agreement prohibits Representative from reporting "
+     "possible violations of law to a government agency. Under 18 U.S.C. § 1833(b), an individual is immune from "
+     "liability under any federal or state trade secret law for disclosing a trade secret (a) in confidence to a "
+     "government official or an attorney solely for the purpose of reporting or investigating a suspected violation "
+     "of law, or (b) in a complaint or other document filed under seal in a lawsuit or other proceeding."),
 
     # 8 (Non-Compete, base section 3)
     ("h3", "8. Non-Compete"),
