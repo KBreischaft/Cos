@@ -29,12 +29,12 @@ TITLE = "Independent Sales Representative Agreement"
 # tier, never just below one (Kyle, 2026-12-16).
 TIERS = [
     (0, 4999.99, 0.05, "Under $5,000 (approved exceptions only, Section 3.4)"),
-    (5000, 6499.99, 0.07, "$5,000 to $6,499"),
-    (6500, 8499.99, 0.08, "$6,500 to $8,499"),
-    (8500, 10499.99, 0.10, "$8,500 to $10,499"),
-    (10500, 12499.99, 0.12, "$10,500 to $12,499"),
-    (12500, 15499.99, 0.15, "$12,500 to $15,499"),
-    (15500, None, 0.20, "$15,500 and above"),
+    (5000, 6499.99, 0.07, "$5,000.00 to $6,499.99"),
+    (6500, 8499.99, 0.08, "$6,500.00 to $8,499.99"),
+    (8500, 10499.99, 0.10, "$8,500.00 to $10,499.99"),
+    (10500, 12499.99, 0.12, "$10,500.00 to $12,499.99"),
+    (12500, 15499.99, 0.15, "$12,500.00 to $15,499.99"),
+    (15500, None, 0.20, "$15,500.00 and above"),
 ]
 DIBS_ROWS = [[t, "________"] for t in [
     "(a) That the contractor is not insured under the contracting party’s health insurance coverage or workers’ "
@@ -132,9 +132,9 @@ BLOCKS = [
      "promote, or refer the services of any home staging or interior design business that competes directly with "
      "the Company. Representative is free to do any other work, including design work for businesses that do not "
      "compete directly with the Company, such as closet, cabinet, or organizing companies."),
-    ("cl", "2.6", "Insurance.", "Representative will maintain automobile liability insurance at no less than the "
-     "minimum required by Arizona law on any vehicle used for Company business, and will provide proof of coverage "
-     "on request. Representative is responsible for their own vehicle, travel, and personal property."),
+    ("cl", "2.6", "Insurance.", "Representative will maintain automobile insurance on any vehicle used for "
+     "Company business and will provide proof of coverage on request. Representative is responsible for their own "
+     "vehicle, travel, and personal property."),
 
     # 3
     ("h3", "3. Compensation"),
@@ -246,7 +246,8 @@ BLOCKS = [
      "and calculate compensation."),
     ("cl", "5.4", "Compliance with Law.", "Representative will comply with all laws that apply to their outreach, "
      "including telemarketing, do-not-call, text messaging, email, and privacy laws, and will honor every opt-out "
-     "request."),
+     "request. Representative will not use automatic dialers, prerecorded or artificial voice messages, or mass "
+     "or automated text messaging without the Company’s prior written approval."),
 
     # 6
     ("h3", "6. Recording of Calls and Meetings"),
@@ -353,8 +354,9 @@ BLOCKS = [
     ("h3", "11. Term and Termination"),
     ("cl", "11.1", "Term.", "This Agreement begins on the Effective Date and continues until either Party ends it."),
     ("cl", "11.2", "Termination.", "Either Party may end this Agreement for any reason with fourteen (14) days’ "
-     "written notice. The Company may end it immediately by written notice for dishonesty, a breach of Sections 6 "
-     "through 10, or conduct that harms the Company’s reputation."),
+     "written notice. The Company may end it immediately by written notice for a breach of Sections 6 through 10, or "
+     "for conduct by Representative that a reasonable person would find dishonest, unlawful, or abusive toward a "
+     "client, agent, or Company personnel."),
     ("cl", "11.3", "Compensation After Termination.", "(a) The Company will pay all compensation earned through "
      "the termination date within thirty (30) days after termination. (b) For any Qualifying Staging Agreement "
      "signed before the termination date, the commission is earned when the Company receives payment in full, even "
@@ -401,6 +403,10 @@ BLOCKS = [
     ("h3", "14. Governing Law & Venue"),
     ("p", "This Agreement shall be governed by and construed in accordance with the laws of the State of Arizona. "
           "Venue for any dispute shall be in the state or federal courts located in Pima County, Arizona."),
+    ("p", "Before either Party files a lawsuit over a dispute under this Agreement, the Parties will try in good "
+          "faith to resolve it for thirty (30) days after one Party gives the other written notice of the dispute, "
+          "and may use a mediator if both agree. This step does not apply to a request for injunctive relief, and "
+          "it does not change when any payment is due."),
 
     # 15
     ("h3", "15. Miscellaneous"),

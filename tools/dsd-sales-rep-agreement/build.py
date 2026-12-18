@@ -95,7 +95,8 @@ def body_html():
     for b in C.BLOCKS:
         k = b[0]
         if k == "h3":
-            out.append(f"<h3>{esc(b[1])}</h3>")
+            cls = ' class="newpage"' if b[1].endswith("Execution") else ""
+            out.append(f"<h3{cls}>{esc(b[1])}</h3>")
         elif k == "p":
             out.append(f"<p>{rich(b[1])}</p>")
         elif k == "cl":
@@ -217,6 +218,7 @@ p.witness{{margin-left:0 !important;border-top:1px solid var(--brass);padding-to
 .exhibit ~ table.t td{{padding:3.5pt 8pt 3.5pt 0;}}
 .exhibit ~ table.t{{margin-bottom:8pt;}}
 table.t.decl{{break-inside:auto;}}
+h3.newpage{{break-before:page;}}
 table.t.decl td{{font-size:9.5pt;vertical-align:bottom;}}
 table.t.decl td:last-child{{width:1in;white-space:nowrap;color:var(--stone);}}
 table.t.decl tr{{break-inside:avoid;}}
@@ -264,7 +266,7 @@ def finish(raw, out_pdf, assets):
         for dr in pg.get_drawings():
             r, col = dr["rect"], dr.get("color") or dr.get("fill")
             bone = col and abs(col[0] - 0.910) < 0.02 and abs(col[1] - 0.886) < 0.02
-            if bone and r.height < 2 and r.width > 200 and top - 3 < r.y0 < top + 14:
+            if bone and r.height < 2 and r.width > 200 and top - 3 < r.y0 < top + 20:
                 pg.draw_rect(fitz.Rect(r.x0 - 1, r.y0 - 1, r.x1 + 1, r.y1 + 1), color=None, fill=IVORY_RGB, width=0)
         txt = pg.get_text()
         if "Printed Name:" in txt:
