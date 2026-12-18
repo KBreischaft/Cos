@@ -27,17 +27,17 @@ DSD_2024_STAGING_MONTHLY = 309920 / 12   # 2024 P&L staging income, monthly aver
 
 # Sales-only scenarios: (name, [(deals, price)], previews, presentations, note)
 SALES = [
-    ("A. Steady volume", [(4, 7750)], 8, 2, "closes 1 in 2 Previews"),
-    ("B. Bigger jobs", [(2, 11750)], 6, 2, "closes 1 in 3 Previews"),
-    ("C. One big job", [(1, 15750), (1, 5750)], 3, 0, "one 20% job carries it"),
-    ("D. Today's pace", [(2, 7750)], 10, 4, "closes 1 in 5; falls short"),
+    ("A. Steady volume", [(3, 9750)], 3, 6, "~1.5 presentations/week"),
+    ("B. Bigger jobs", [(2, 11750)], 3, 7, "~1.5 presentations/week"),
+    ("C. One big job", [(1, 15750)], 2, 6, "one 20% job carries it"),
+    ("D. Today's pace", [(2, 7750)], 4, 8, "~2 presentations/week; short"),
 ]
 # Sales + hourly operations work: (name, [(deals, price)], previews, presentations, hours, note)
 MIXED = [
-    ("E. Ops-led", [], 4, 0, 112, "~26 ops hrs/week"),
-    ("F. Light sales + ops", [(1, 7750)], 4, 2, 84, "~19 ops hrs/week"),
-    ("G. Balanced", [(2, 9750)], 5, 2, 35, "~8 ops hrs/week"),
-    ("H. Today's pace + ops", [(2, 7750)], 10, 4, 24, "D plus ~6 hrs/week"),
+    ("E. Ops-led", [], 2, 4, 109, "~25 ops hrs/week"),
+    ("F. Light sales + ops", [(1, 7750)], 2, 6, 82, "~19 ops hrs/week"),
+    ("G. Balanced", [(2, 9750)], 2, 6, 38, "~9 ops hrs/week"),
+    ("H. Today's pace + ops", [(2, 7750)], 4, 8, 44, "D plus ~10 hrs/week"),
 ]
 
 
@@ -152,7 +152,7 @@ def page2():
 <section class="page">
   <div class="kicker">Internal · Confidential</div>
   <h1>Paths to $4,000 a Month</h1>
-  <p class="sub">Under Kyle's plan. Monthly figures. The 1-in-5 close rate in D is from Julie's note on Michelle's first prospects. "New revenue" is the staging fees she brings in.
+  <p class="sub">Under Kyle's plan. Monthly figures. Previews are kept low (a commission does not require one); presentations run about 1.5 to 2 a week. "New revenue" is the staging fees she brings in.
   For scale: DSD's 2024 staging revenue averaged about {m(round(DSD_2024_STAGING_MONTHLY, -2))} a month.</p>
 
   <h2>1. Sales only</h2>
@@ -161,10 +161,9 @@ def page2():
     <li><b>Sales alone can get her to $4,000, but only at volume DSD hasn't had.</b> Scenario A means bringing in
     {m(a_rev)} of new staging fees a month, about {a_rev / DSD_2024_STAGING_MONTHLY:.0%} of DSD's entire 2024 monthly
     staging revenue.</li>
-    <li><b>Job size does the work.</b> Two $11,750 jobs pay more in commission than four $7,750 jobs
-    ($2,820 vs. $2,480) with half the installs. One $15,750 job pays {m(15750 * C.rate_for(15750))} on its own.</li>
-    <li><b>At today's close rate she falls short.</b> If 1 in 5 Previews closes, 10 Previews and 4 presentations a
-    month still land near {m(calc(SALES[3][1], SALES[3][2], SALES[3][3])[3])}.</li>
+    <li><b>Job size does the work.</b> Two $11,750 jobs pay nearly the same commission as three $9,750
+    jobs ($2,820 vs. $2,925) with one fewer install. One $15,750 job pays {m(15750 * C.rate_for(15750))} on its own.</li>
+    <li><b>At today's pace she falls short.</b> Two mid-size jobs, 4 Previews and 8 presentations a month land near {m(calc(SALES[3][1], SALES[3][2], SALES[3][3])[3])}.</li>
   </ul>
 
   <h2>2. Sales plus ${HOURLY}/hour operations work</h2>
@@ -172,8 +171,8 @@ def page2():
   assume 4.33 weeks a month.</p>
   {mt}
   <ul class="tk">
-    <li><b>Hourly work makes $4,000 predictable.</b> About 24 to 35 hours a month on top of a modest sales month
-    closes the gap; with almost no sales it takes a part-time schedule (about 26 hours a week).</li>
+    <li><b>Hourly work makes $4,000 predictable.</b> About 38 to 44 hours a month (9 to 10 a week) on top of a
+    modest sales month closes the gap; with almost no sales it takes a part-time schedule (about 25 hours a week).</li>
     <li><b>The real cost depends on what DSD pays for this labor today.</b> If ops hours replace work DSD already pays
     for, her net cost is the difference, not the full ${HOURLY} an hour.</li>
   </ul>
