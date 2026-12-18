@@ -21,7 +21,7 @@ from build import esc, font_face, print_pdf, IVORY_RGB
 JULIE = [(0, 2999.99, .05, "Under $3,000"), (3000, 5999.99, .06, "$3,000 to $5,999"),
          (6000, 9999.99, .08, "$6,000 to $9,999"), (10000, 19999.99, .10, "$10,000 to $19,999"),
          (20000, None, .12, "$20,000 and above")]
-PRICE_POINTS = [5750, 6750, 7750, 8750, 9750, 10750, 11750, 12750, 14750, 15750, 20750]
+PRICE_POINTS = [5750, 6750, 7750, 8750, 9750, 10750, 11750, 12750, 13750, 14750, 15750, 16750, 20750]
 HOURLY = 30
 DSD_2024_STAGING_MONTHLY = 309920 / 12   # 2024 P&L staging income, monthly average
 
@@ -29,7 +29,7 @@ DSD_2024_STAGING_MONTHLY = 309920 / 12   # 2024 P&L staging income, monthly aver
 SALES = [
     ("A. Steady volume", [(3, 9750)], 3, 6, "~1.5 presentations/week"),
     ("B. Bigger jobs", [(2, 11750)], 3, 7, "~1.5 presentations/week"),
-    ("C. One big job", [(1, 15750)], 2, 6, "one 20% job carries it"),
+    ("C. One big job", [(1, 16750)], 2, 4, "one 20% job carries it"),
     ("D. Today's pace", [(2, 7750)], 4, 8, "~2 presentations/week; short"),
 ]
 # Sales + hourly operations work: (name, [(deals, price)], previews, presentations, hours, note)
@@ -112,7 +112,8 @@ def page1():
       <p><b>Definition.</b> The necessary calls and meetings with the prospective client (homeowner, seller, buyer or
       their agent), going to the residence, and completing the preview in DSD Studio (or an approved process):
       measurements, plus photos and videos of all areas inside and outside.</p>
-      <p><b>Paid when</b> the client or agent is not a House Account, the Preview was logged in the CRM beforehand,
+      <p><b>Paid when</b> the client or agent is not a House Account (or DSD assigned the Preview on a House
+      Account in advance), the Preview was logged in the CRM beforehand,
       the full Preview is uploaded within 1 business day, and no Preview fee was paid on that property in the prior
       12 months.</p>
       <p><b>Covers</b> all time, travel and travel costs. Paid whether or not the client signs. A commission does not
@@ -162,7 +163,7 @@ def page2():
     {m(a_rev)} of new staging fees a month, about {a_rev / DSD_2024_STAGING_MONTHLY:.0%} of DSD's entire 2024 monthly
     staging revenue.</li>
     <li><b>Job size does the work.</b> Two $11,750 jobs pay nearly the same commission as three $9,750
-    jobs ($2,820 vs. $2,925) with one fewer install. One $15,750 job pays {m(15750 * C.rate_for(15750))} on its own.</li>
+    jobs ($2,820 vs. $2,925) with one fewer install. One $16,750 job pays {m(16750 * C.rate_for(16750))} on its own.</li>
     <li><b>At today's pace she falls short.</b> Two mid-size jobs, 4 Previews and 8 presentations a month land near {m(calc(SALES[3][1], SALES[3][2], SALES[3][3])[3])}.</li>
   </ul>
 
@@ -217,7 +218,7 @@ h2{font-family:'Playfair Display';font-weight:600;font-size:11pt;color:var(--ink
 table.t{width:100%;border-collapse:collapse;margin:2pt 0 4pt;}
 table.t th{font-weight:500;font-size:6pt;letter-spacing:.14em;text-transform:uppercase;color:var(--stone);text-align:left;
   padding:3pt 5pt 3pt 0;border-bottom:1px solid var(--brass);vertical-align:bottom;}
-table.t td{padding:1.7pt 5pt 1.7pt 0;border-bottom:1px solid var(--bone);}
+table.t td{padding:1.3pt 5pt 1.3pt 0;border-bottom:1px solid var(--bone);}
 table.t td:not(:first-child),table.t th:not(:first-child){text-align:right;}
 table.sc td:last-child,table.sc th:last-child{text-align:left;padding-left:8pt;color:var(--stone);font-size:7.6pt;white-space:nowrap;}
 table.sc td:first-child,table.sc td:nth-child(2){white-space:nowrap;}

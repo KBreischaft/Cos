@@ -32,9 +32,9 @@ TIERS = [
     (5000, 6499.99, 0.07, "$5,000.00 to $6,499.99"),
     (6500, 8499.99, 0.08, "$6,500.00 to $8,499.99"),
     (8500, 10499.99, 0.10, "$8,500.00 to $10,499.99"),
-    (10500, 12499.99, 0.12, "$10,500.00 to $12,499.99"),
-    (12500, 15499.99, 0.15, "$12,500.00 to $15,499.99"),
-    (15500, None, 0.20, "$15,500.00 and above"),
+    (10500, 13499.99, 0.12, "$10,500.00 to $13,499.99"),
+    (13500, 16499.99, 0.15, "$13,500.00 to $16,499.99"),
+    (16500, None, 0.20, "$16,500.00 and above"),
 ]
 DIBS_ROWS = [[t, "________"] for t in [
     "(a) That the contractor is not insured under the contracting party’s health insurance coverage or workers’ "
@@ -62,7 +62,7 @@ DIBS_ROWS = [[t, "________"] for t in [
 CONSULT_FEE = 165
 PRESENTATION_FEE = 100
 LONG_EVENT_FEE = 150
-EXAMPLE_FEES = [5750, 6750, 7750, 8750, 9750, 10750, 11750, 12750, 14750, 15750]
+EXAMPLE_FEES = [5750, 6750, 7750, 8750, 9750, 10750, 11750, 12750, 13750, 14750, 15750, 16750]
 
 
 def rate_for(fee):
@@ -166,7 +166,8 @@ BLOCKS = [
      "The Consultation Fee is inclusive of all time, travel time, and travel-related costs. A Consultation Fee is "
      "earned only when all of the following are true:"),
     ("ul", [
-        "the property’s client or agent is not a House Account;",
+        "the property’s client or agent is not a House Account, or, if it is a House Account, the Company asked "
+        "Representative in advance to complete the Preview;",
         "the Preview was logged in the Company’s client system before it took place;",
         "the complete Preview, with all measurements, photos, and videos, is uploaded to DSD Studio within one (1) "
         "business day after the visit; and",
@@ -218,7 +219,8 @@ BLOCKS = [
      "investor, homeowner, or other client with whom the Company has done business in the twelve (12) months before "
      "Representative first logs them in the Company’s client system. “Done business” means the Company signed a "
      "staging, design, or other services agreement with that person, or with a client for a property that person "
-     "listed or referred. No commission, Consultation Fee, or Agent Presentation Fee is paid on a House Account. "
+     "listed or referred. No commission or Agent Presentation Fee is paid on a House Account. A Consultation Fee is paid on a House "
+     "Account only for a Preview the Company asked Representative in advance to complete (Section 3.6). "
      "Exhibit B lists the House Accounts known at signing; any account meeting this definition is a House Account "
      "whether or not it is listed."),
     ("cl", "4.2", "Representative’s Accounts.", "Any agent or client that is not a House Account when "
@@ -308,17 +310,17 @@ BLOCKS = [
 
     # 9 (Non-Solicitation, base section 4)
     ("h3", "9. Non-Solicitation"),
-    ("cl", "9.1", "Clients and Agents.", "For twelve (12) months after this Agreement ends, Representative will "
+    ("cl", "9.1", "Clients and Agents.", "For eighteen (18) months after this Agreement ends, Representative will "
      "not, on behalf of any home staging business other than the Company, solicit home staging business from "
      "(a) any Representative’s Account, or any client or real estate agent with whom Representative communicated "
      "about Company business; or (b) any other client or real estate agent the Company did business with during the "
      "twelve (12) months before this Agreement ended. The Company will give Representative a list of the clients "
      "and agents covered by (b) on request."),
-    ("cl", "9.2", "Staff.", "For twelve (12) months after this Agreement ends, Representative will not solicit or "
+    ("cl", "9.2", "Staff.", "For eighteen (18) months after this Agreement ends, Representative will not solicit or "
      "recruit any person who is, or was during the prior six (6) months, an employee or contractor of the Company "
      "to leave the Company or to provide home staging services to a competitor. General advertisements not "
      "directed at Company personnel are not solicitation."),
-    ("cl", "9.3", "Vendors.", "For twelve (12) months after this Agreement ends, Representative will not induce any "
+    ("cl", "9.3", "Vendors.", "For eighteen (18) months after this Agreement ends, Representative will not induce any "
      "vendor or supplier of the Company to stop or reduce doing business with the Company."),
     ("cl", "9.4", "Separate Restrictions.", "Sections 9.1(a), 9.1(b), 9.2, and 9.3 are separate restrictions. If a "
      "court finds any of them unenforceable, it may strike that restriction and enforce the rest."),
