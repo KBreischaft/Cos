@@ -38,3 +38,12 @@ On Windows, set `DSD_BROWSER` to the path of `chrome.exe`.
 - No em dashes. No leftover names from the base agreement.
 - The examples table math matches `TIERS`.
 - Have an Arizona attorney review the agreement before it is signed.
+
+## Compensation overview (internal)
+
+`comp_sheet.py` builds a 2-page internal sheet: Julie's proposal vs. Kyle's plan at DSD price points,
+the Preview and agent-presentation fees, and paths to $4,000 a month (sales only, and with $30/hour
+operations work). Kyle's tiers and fees come from `agreement_content.py`; Julie's tiers and the
+scenarios are defined at the top of the script.
+
+    python comp_sheet.py --assets <folder with fonts> --out out --date "Dec 18, 2026"
