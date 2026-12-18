@@ -329,10 +329,12 @@ BLOCKS = [
 
     # 10 (Ownership, base section 5, plus client data)
     ("h3", "10. Ownership of Work Product and Social Media Content"),
-    ("cl", "10.1", "Company Ownership.", "All staging designs, concepts, photographs, layouts, or other work product "
-     "created by Representative during their engagement shall be the sole property of the Company. This includes "
-     "property previews, photographs and videos captured in DSD Studio, prospect and client lists, and all records "
-     "in the Company’s client system."),
+    ("cl", "10.1", "Company Ownership.", "Representative hereby assigns to the Company all right, title, and "
+     "interest, including copyright, in all photographs, videos, previews, designs, layouts, notes, prospect and "
+     "client lists, and other work product Representative creates for Company business, effective on creation. "
+     "This includes property previews, photographs and videos captured in DSD Studio, and all records in the "
+     "Company’s client system. Representative will sign any document reasonably needed to confirm this "
+     "assignment."),
     ("cl", "10.2", "Social Media Content.", "Representative may, with the Company’s permission, take and post "
      "photographs or content related to work performed for the Company on their personal or professional social "
      "media accounts. Any such posts must prominently tag or otherwise credit Desert Sky Design in a manner that is "
