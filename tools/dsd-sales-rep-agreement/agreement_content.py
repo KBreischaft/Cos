@@ -199,11 +199,16 @@ BLOCKS = [
      "resolve any difference promptly and in good faith."),
     ("cl", "3.11", "Expenses.", "Representative pays their own expenses. The Company reimburses only expenses it "
      "approves in writing before they are incurred."),
-    ("cl", "3.12", "Changes to Compensation.", "The Company may change the commission rates, tiers, Consultation "
-     "Fee, or Agent Presentation Fee at any time by giving Representative sixty (60) days’ written notice. A "
-     "change applies only to staging agreements signed, and to Previews and presentations completed, on or "
-     "after the date the change takes effect. A change never reduces compensation on a staging agreement signed, "
-     "or on work completed, before that date."),
+    ("cl", "3.12", "Changes to Compensation.", "The Company may change the commission rates, tiers, "
+     "Consultation Fee, or Agent Presentation Fee by giving Representative a revised Exhibit A at least sixty (60) "
+     "days before the change takes effect, delivered under Section 15.5. Representative will sign a receipt for "
+     "each revised Exhibit A; the change takes effect on its stated date whether or not the receipt is signed. A "
+     "change applies to staging agreements signed, and to Previews and presentations completed, on or after the "
+     "date it takes effect, except that a deal in progress keeps the prior rates. A deal is in progress if, before "
+     "the change took effect, Representative completed the Preview for the property or the Company sent the client "
+     "a staging proposal, and the client signs the staging agreement within ninety (90) days after the change "
+     "took effect. A change never reduces compensation on a staging agreement signed, or on work completed, before "
+     "the change took effect."),
 
     # 4
     ("h3", "4. Accounts"),
